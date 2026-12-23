@@ -1,0 +1,292 @@
+[gd_scene format=4 uid="uid://brsnrxt1qfp21"]
+
+[ext_resource type="Texture2D" uid="uid://byo6ifr7dd7pi" path="res://Sprites/Hover.png" id="1_8saeu"]
+[ext_resource type="Script" uid="uid://kacg0fam36j2" path="res://Scenes/MainMenuUI.gd" id="1_df05h"]
+[ext_resource type="Texture2D" uid="uid://bdx6k6o0w0ioq" path="res://Sprites/Border.png" id="1_tt5f1"]
+[ext_resource type="PackedScene" uid="uid://peh2ak5weq5a" path="res://Scenes/Prefabs/ball.tscn" id="2_853f1"]
+[ext_resource type="Texture2D" uid="uid://dwh0xl64helo3" path="res://Sprites/LongArrow.png" id="2_ghw46"]
+
+[sub_resource type="FontVariation" id="FontVariation_6sn4h"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k7450"]
+font = SubResource("FontVariation_6sn4h")
+font_size = 80
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_853f1"]
+texture = ExtResource("1_tt5f1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0 = 0
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_8saeu"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_853f1")
+
+[node name="Node2D" type="Node2D" unique_id=574417089]
+
+[node name="CanvasLayerBG" type="CanvasLayer" parent="." unique_id=1902837175]
+layer = -1
+
+[node name="BG" type="ColorRect" parent="CanvasLayerBG" unique_id=678866178]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25490198, 0.3137255, 0.48235294, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=562231297]
+script = ExtResource("1_df05h")
+
+[node name="Title" type="Label" parent="CanvasLayer" unique_id=163363056]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -324.5
+offset_top = 172.0
+offset_right = 324.5
+offset_bottom = 309.0
+grow_horizontal = 2
+text = "Brick breaker!"
+label_settings = SubResource("LabelSettings_k7450")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=844331337]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.5
+offset_top = -450.0
+offset_right = 192.5
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SelectLevelButton" type="Button" parent="CanvasLayer/MainMenu" unique_id=1998069320]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -157.25
+offset_right = 157.25
+offset_bottom = 100.5
+grow_horizontal = 2
+text = "Select level
+"
+
+[node name="HowToPlayButton" type="Button" parent="CanvasLayer/MainMenu" unique_id=856460200]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.25
+offset_top = -50.25
+offset_right = 157.25
+offset_bottom = 50.25
+grow_horizontal = 2
+grow_vertical = 2
+text = "How to play
+"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/MainMenu" unique_id=1702750745]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.25
+offset_top = -100.5
+offset_right = 157.25
+grow_horizontal = 2
+grow_vertical = 0
+text = "Quit
+
+"
+
+[node name="LevelSelect" type="Control" parent="CanvasLayer" unique_id=1301075020]
+visible = false
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.5
+offset_top = -450.0
+offset_right = 192.5
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PlayClassicButton" type="Button" parent="CanvasLayer/LevelSelect" unique_id=2084002535]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -157.25
+offset_right = 157.25
+offset_bottom = 100.5
+grow_horizontal = 2
+text = "Classic"
+
+[node name="PlayTechnoButton" type="Button" parent="CanvasLayer/LevelSelect" unique_id=1428159721]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.25
+offset_top = -50.25
+offset_right = 157.25
+offset_bottom = 50.25
+grow_horizontal = 2
+grow_vertical = 2
+text = "Techno
+"
+
+[node name="LevelBackButton" type="Button" parent="CanvasLayer/LevelSelect" unique_id=17922327]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.25
+offset_top = -100.5
+offset_right = 157.25
+grow_horizontal = 2
+grow_vertical = 0
+text = "Back
+"
+
+[node name="HowToPlayPanel" type="Control" parent="CanvasLayer" unique_id=50731117]
+visible = false
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.5
+offset_top = -450.0
+offset_right = 192.5
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="WhereItLands" type="Control" parent="CanvasLayer/HowToPlayPanel" unique_id=1392841761]
+anchors_preset = 0
+offset_left = 158.5
+offset_top = -176.0
+offset_right = 198.5
+offset_bottom = -136.0
+
+[node name="HoverImage" type="TextureRect" parent="CanvasLayer/HowToPlayPanel/WhereItLands" unique_id=1257242878]
+layout_mode = 0
+offset_left = -94.5
+offset_top = -1.0
+offset_right = 158.76317
+offset_bottom = 71.0
+texture = ExtResource("1_8saeu")
+
+[node name="Label" type="Label" parent="CanvasLayer/HowToPlayPanel/WhereItLands" unique_id=1737906100]
+layout_mode = 0
+offset_left = -80.5
+offset_top = -208.0
+offset_right = 138.5
+offset_bottom = -185.0
+text = "Where the ball falls matters!"
+
+[node name="ArrowUp" type="TextureRect" parent="CanvasLayer/HowToPlayPanel/WhereItLands" unique_id=2029401045]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -130.0
+offset_right = 86.5
+offset_bottom = -33.0
+texture = ExtResource("2_ghw46")
+
+[node name="ArrowLeft" type="TextureRect" parent="CanvasLayer/HowToPlayPanel/WhereItLands" unique_id=1063329619]
+layout_mode = 0
+offset_left = -127.5
+offset_top = -80.0
+offset_right = -30.5
+offset_bottom = 17.0
+rotation = -0.5235988
+texture = ExtResource("2_ghw46")
+
+[node name="ArrowRight" type="TextureRect" parent="CanvasLayer/HowToPlayPanel/WhereItLands" unique_id=2078167071]
+layout_mode = 0
+offset_left = 119.5
+offset_top = -130.0
+offset_right = 216.5
+offset_bottom = -33.0
+rotation = 0.5235988
+texture = ExtResource("2_ghw46")
+
+[node name="RedBall" type="Control" parent="CanvasLayer/HowToPlayPanel" unique_id=431648173]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HowToPlayPanel/RedBall" unique_id=636494140]
+layout_mode = 0
+offset_left = -106.5
+offset_top = 44.0
+offset_right = 518.5
+offset_bottom = 67.0
+text = "Beware! The ball gets more red after hitting the wall. Speeding up when fully red!"
+
+[node name="HowToBackButton" type="Button" parent="CanvasLayer/HowToPlayPanel" unique_id=920743476]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.25
+offset_top = -100.5
+offset_right = 157.25
+grow_horizontal = 2
+grow_vertical = 0
+text = "Back
+"
+
+[node name="Border" type="TileMapLayer" parent="." unique_id=1572052187]
+scale = Vector2(1.00191, 1)
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAAAAAMAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAEAAAAAAAkAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAwAAAAAAAEAAAAAAA0AAAAAAAEAAAAAAA4AAAAAAAEAAAAAAA8AAAAAAAEAAAAAABAAAAAAAAEAAAAAABEAAAAAAAEAAAAAABIAAAAAAAEAAAAAABMAAAAAAAEAAAAAABQAAAAAAAEAAAAAABUAAAAAAAEAAAAAABYAAAAAAAEAAAAAABcAAAAAAAEAAAAAABgAAAAAAAEAAAAAABkAAAAAAAEAAAAAABoAAAAAAAEAAAAAABsAAAAAAAEAAAAAABwAAAAAAAEAAAAAAB0AAAAAAAEAAAAAAB4AAAAAAAEAAAAAAB8AAAAAAAEAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAUAAAAAAABAAAAAAAVAAAAAAABAAAAAAAWAAAAAAABAAAAAAAXAAAAAAABAAAAAAAAACAAAAAAAAEAAAAAACEAAAAAAAEAAAAAACIAAAAAAAEAAAAYAAAAAAACAAAAAAAYAAEAAAACAAEAAAAYAAIAAAACAAEAAAAYAAMAAAACAAEAAAAYAAQAAAACAAEAAAAYAAUAAAACAAEAAAAYAAYAAAACAAEAAAAYAAcAAAACAAEAAAAYAAgAAAACAAEAAAAYAAkAAAACAAEAAAAYAAoAAAACAAEAAAAYAAsAAAACAAEAAAAYAAwAAAACAAEAAAAYAA0AAAACAAEAAAAYAA4AAAACAAEAAAAYAA8AAAACAAEAAAAYABAAAAACAAEAAAAYABEAAAACAAEAAAAYABIAAAACAAEAAAAYABMAAAACAAEAAAAYABQAAAACAAEAAAAYABUAAAACAAEAAAAYABYAAAACAAEAAAAYABcAAAACAAEAAAAYABgAAAACAAEAAAAYABkAAAACAAEAAAAYABoAAAACAAEAAAAYABsAAAACAAEAAAAYABwAAAACAAEAAAAYAB0AAAACAAEAAAAYAB4AAAACAAEAAAAYAB8AAAACAAEAAAAYACAAAAACAAEAAAAYACEAAAACAAEAAAAYACIAAAACAAEAAAAAACMAAAAAAAEAAAAAACQAAAAAAAEAAAAYACMAAAACAAEAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAIAAAAYACUAAAACAAIAAAAYACQAAAACAAEAAAABACUAAAABAAIAAAACACUAAAABAAIAAAADACUAAAABAAIAAAAEACUAAAABAAIAAAAFACUAAAABAAIAAAAGACUAAAABAAIAAAAHACUAAAABAAIAAAAIACUAAAABAAIAAAAJACUAAAABAAIAAAAKACUAAAABAAIAAAALACUAAAABAAIAAAAMACUAAAABAAIAAAANACUAAAABAAIAAAAOACUAAAABAAIAAAAPACUAAAABAAIAAAAQACUAAAABAAIAAAARACUAAAABAAIAAAASACUAAAABAAIAAAATACUAAAABAAIAAAAUACUAAAABAAIAAAAVACUAAAABAAIAAAAWACUAAAABAAIAAAAXACUAAAABAAIAAAA=")
+tile_set = SubResource("TileSet_8saeu")
+
+[node name="Ball" parent="." unique_id=311473450 instance=ExtResource("2_853f1")]
+position = Vector2(403, 578)
+
+[connection signal="button_down" from="CanvasLayer/MainMenu/SelectLevelButton" to="CanvasLayer" method="_on_select_level_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/MainMenu/HowToPlayButton" to="CanvasLayer" method="_on_how_to_play_button_button_down"]
+[connection signal="button_up" from="CanvasLayer/MainMenu/QuitButton" to="CanvasLayer" method="_on_quit_button_button_up"]
+[connection signal="button_down" from="CanvasLayer/LevelSelect/PlayClassicButton" to="CanvasLayer" method="_on_play_classic_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/LevelSelect/PlayTechnoButton" to="CanvasLayer" method="_on_play_techno_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/LevelSelect/LevelBackButton" to="CanvasLayer" method="_on_level_back_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/HowToPlayPanel/HowToBackButton" to="CanvasLayer" method="_on_how_to_back_button_button_down"]

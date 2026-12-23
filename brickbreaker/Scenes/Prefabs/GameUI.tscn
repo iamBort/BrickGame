@@ -1,13 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://c6yh0ac7l5hwn"]
+[gd_scene format=3 uid="uid://c6yh0ac7l5hwn"]
 
 [ext_resource type="Script" uid="uid://cj660aad0w1aw" path="res://Scripts/ui.gd" id="1_dewlx"]
-[ext_resource type="Texture2D" uid="uid://br2nrdfn6dv1c" path="res://Sprites/BackGround.png" id="2_nxvpl"]
 [ext_resource type="Texture2D" uid="uid://epy1hws1vpv3" path="res://Sprites/Trophy.png" id="3_dewlx"]
 [ext_resource type="Texture2D" uid="uid://oytmt0x8d55p" path="res://Sprites/Skull.png" id="3_frnsy"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dewlx"]
-texture = ExtResource("2_nxvpl")
-region_rect = Rect2(243.776, 14.1086, 1432.26, 1306.73)
+[ext_resource type="Texture2D" uid="uid://ffe0ryral5ta" path="res://Sprites/Arrow.png" id="5_co6lq"]
+[ext_resource type="Script" uid="uid://bklpp2pivbsx0" path="res://Scripts/mobile_ui.gd" id="5_wjrrg"]
+[ext_resource type="Texture2D" uid="uid://c640g43781q2i" path="res://Sprites/PauseButton.png" id="7_d8tla"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3iaii"]
 
@@ -17,7 +15,7 @@ load_path = "res://.godot/imported/sound-on.svg-34fa6f23df926d90e652060e0edd3fc8
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nxvpl"]
 load_path = "res://.godot/imported/speaker.svg-82709772b387b01363fd289c2d29bff7.ctex"
 
-[node name="Ui" type="Control"]
+[node name="UI" type="Control" unique_id=151718969]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,25 +24,44 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dewlx")
 
-[node name="BGPanel" type="Panel" parent="."]
-z_index = -1
-clip_contents = true
+[node name="MobileUI" type="Control" parent="." unique_id=31736062]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -797.0
-offset_top = -600.0
-offset_right = 403.0
-offset_bottom = 480.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-theme_override_styles/panel = SubResource("StyleBoxTexture_dewlx")
+script = ExtResource("5_wjrrg")
 
-[node name="DeathPanel" type="Panel" parent="."]
+[node name="LeftButton" type="TextureButton" parent="MobileUI" unique_id=1564161297]
+modulate = Color(1, 1, 1, 0.18431373)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -309.0
+offset_right = 409.0
+grow_vertical = 0
+texture_normal = ExtResource("5_co6lq")
+stretch_mode = 5
+
+[node name="RightButton" type="TextureButton" parent="MobileUI" unique_id=2047479155]
+modulate = Color(1, 1, 1, 0.18431373)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -391.0
+offset_top = -309.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("5_co6lq")
+stretch_mode = 5
+flip_h = true
+
+[node name="DeathPanel" type="Panel" parent="." unique_id=1178690356]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -55,7 +72,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Death" type="TextureRect" parent="DeathPanel"]
+[node name="Death" type="TextureRect" parent="DeathPanel" unique_id=1307403190]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -70,7 +87,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_frnsy")
 
-[node name="DeathResetButton" type="Button" parent="DeathPanel"]
+[node name="DeathResetButton" type="Button" parent="DeathPanel" unique_id=942204850]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -85,7 +102,7 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Game over!"
 
-[node name="VictoryPanel" type="Panel" parent="."]
+[node name="VictoryPanel" type="Panel" parent="." unique_id=327204066]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -96,7 +113,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Trophy" type="TextureRect" parent="VictoryPanel"]
+[node name="Trophy" type="TextureRect" parent="VictoryPanel" unique_id=582655395]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -111,7 +128,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_dewlx")
 
-[node name="VictoryResetButton" type="Button" parent="VictoryPanel"]
+[node name="VictoryResetButton" type="Button" parent="VictoryPanel" unique_id=1614778117]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -126,8 +143,7 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Victory!"
 
-[node name="PauseMenu" type="Panel" parent="."]
-visible = false
+[node name="PauseMenu" type="Panel" parent="." unique_id=829378238]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -142,7 +158,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3iaii")
 
-[node name="ContinueButton" type="Button" parent="PauseMenu"]
+[node name="ContinueButton" type="Button" parent="PauseMenu" unique_id=1452437493]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -157,7 +173,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Continue"
 
-[node name="ResetButton" type="Button" parent="PauseMenu"]
+[node name="ResetButton" type="Button" parent="PauseMenu" unique_id=1699281836]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -173,7 +189,7 @@ grow_vertical = 2
 text = "Reset
 "
 
-[node name="QuitButton" type="Button" parent="PauseMenu"]
+[node name="QuitButton" type="Button" parent="PauseMenu" unique_id=752012614]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -186,10 +202,10 @@ offset_right = 157.0
 offset_bottom = 57.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Quit
+text = "Back to menu
 "
 
-[node name="MusicButton" type="Button" parent="PauseMenu"]
+[node name="MusicButton" type="Button" parent="PauseMenu" unique_id=197955730]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -209,7 +225,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="SoundButton" type="Button" parent="PauseMenu"]
+[node name="SoundButton" type="Button" parent="PauseMenu" unique_id=532700422]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -226,6 +242,37 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
+[node name="HideMobileUIButton" type="Button" parent="PauseMenu" unique_id=1693490858]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = 180.0
+offset_right = 157.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Show mobile UI textures
+"
+
+[node name="PauseButton" type="TextureButton" parent="." unique_id=1753434338]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_d8tla")
+stretch_mode = 3
+
+[connection signal="button_down" from="MobileUI/LeftButton" to="MobileUI" method="_on_left_button_button_down"]
+[connection signal="button_up" from="MobileUI/LeftButton" to="MobileUI" method="_on_left_button_button_up"]
+[connection signal="button_down" from="MobileUI/RightButton" to="MobileUI" method="_on_right_button_button_down"]
+[connection signal="button_up" from="MobileUI/RightButton" to="MobileUI" method="_on_right_button_button_up"]
 [connection signal="button_down" from="DeathPanel/DeathResetButton" to="." method="_on_victory_reset_button_button_down"]
 [connection signal="button_down" from="VictoryPanel/VictoryResetButton" to="." method="_on_victory_reset_button_button_down"]
 [connection signal="button_down" from="PauseMenu/ContinueButton" to="." method="_on_continue_button_button_down"]
@@ -233,3 +280,5 @@ expand_icon = true
 [connection signal="button_down" from="PauseMenu/QuitButton" to="." method="_on_quit_button_button_down"]
 [connection signal="button_down" from="PauseMenu/MusicButton" to="." method="_on_music_button_button_down"]
 [connection signal="button_down" from="PauseMenu/SoundButton" to="." method="_on_sound_button_button_down"]
+[connection signal="button_down" from="PauseMenu/HideMobileUIButton" to="." method="_on_hide_mobile_ui_button_button_down"]
+[connection signal="button_down" from="PauseButton" to="." method="_on_pause_button_button_down"]

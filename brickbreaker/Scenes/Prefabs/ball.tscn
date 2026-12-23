@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://peh2ak5weq5a"]
+[gd_scene format=3 uid="uid://peh2ak5weq5a"]
 
 [ext_resource type="Script" uid="uid://c26ubo2xk81ev" path="res://Scripts/ball.gd" id="1_41u45"]
 [ext_resource type="Texture2D" uid="uid://onrir3mplehr" path="res://Sprites/ball.png" id="2_ij5cq"]
@@ -7,24 +7,24 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_kl852"]
 radius = 25.02
 
-[node name="Ball" type="CharacterBody2D" groups=["DeadzoneInteract"]]
+[node name="Ball" type="CharacterBody2D" unique_id=311473450 groups=["DeadzoneInteract"]]
 floor_constant_speed = true
 script = ExtResource("1_41u45")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=826580074]
 shape = SubResource("CircleShape2D_kl852")
 
-[node name="DeathTimer" type="Timer" parent="."]
+[node name="DeathTimer" type="Timer" parent="." unique_id=1621262131]
 
-[node name="StartTimer" type="Timer" parent="."]
+[node name="StartTimer" type="Timer" parent="." unique_id=108200793]
 one_shot = true
 autostart = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1580287179]
 scale = Vector2(1.66612, 1.66612)
 texture = ExtResource("2_ij5cq")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1748602874]
 stream = ExtResource("3_376qj")
 volume_db = -13.117
 bus = &"SFX"

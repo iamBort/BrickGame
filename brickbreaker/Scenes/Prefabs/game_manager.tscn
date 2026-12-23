@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cvbm8xl0y0cod"]
+[gd_scene format=3 uid="uid://cvbm8xl0y0cod"]
 
 [ext_resource type="Script" uid="uid://co12xr75lau0k" path="res://Scripts/game_manager.gd" id="1_oj352"]
 [ext_resource type="AudioStream" uid="uid://bgpnujg6s3bl8" path="res://Sounds/Death.mp3" id="2_sq00h"]
@@ -6,31 +6,33 @@
 [ext_resource type="AudioStream" uid="uid://bqk3muk0an73i" path="res://Sounds/BrickBreakerThemeFinal.wav" id="4_fgdfb"]
 [ext_resource type="AudioStream" uid="uid://ccam802tbpjfl" path="res://Sounds/Victory.mp3" id="5_fgdfb"]
 
-[node name="GameManager" type="Node"]
+[node name="GameManager" type="Node" unique_id=2092683069]
 script = ExtResource("1_oj352")
 
-[node name="DeathStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="DeathStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1233565488]
 stream = ExtResource("2_sq00h")
+volume_db = -5.0
 bus = &"SFX"
 
-[node name="ExplosionStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="ExplosionStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1880429517]
 stream = ExtResource("3_mmt5l")
 volume_db = -8.239
 bus = &"SFX"
 
-[node name="ThemeStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="ThemeStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1868799353]
 stream = ExtResource("4_fgdfb")
 autoplay = true
 bus = &"Music"
 
-[node name="VictoryStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="VictoryStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=810974411]
 stream = ExtResource("5_fgdfb")
+volume_db = -25.0
 bus = &"SFX"
 
-[node name="DeathTimer" type="Timer" parent="."]
+[node name="DeathTimer" type="Timer" parent="." unique_id=2063128310]
 one_shot = true
 
-[node name="PlayTimer" type="Timer" parent="."]
+[node name="PlayTimer" type="Timer" parent="." unique_id=726942985]
 editor_description = "After timer, the game will start and the player will move"
 one_shot = true
 autostart = true

@@ -1,13 +1,14 @@
 extends Node
 
 var BallsOnScreen = 1 # počet ballů na obrazovce
-var isSoundOn = true	
+var isSoundOn = true
 var isMusicOn = true
 
 signal OnVictory
 signal OnDeath
 
 @export var game_ui : Control
+@export var map_theme : AudioStream
 
 @onready var explosion_stream_player: AudioStreamPlayer = $ExplosionStreamPlayer
 @onready var death_stream_player: AudioStreamPlayer = $DeathStreamPlayer
@@ -19,17 +20,20 @@ signal OnDeath
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if (map_theme):
+		theme_stream_player.stream = map_theme
+		theme_stream_player.play()
+	
 	Engine.time_scale = 0 # Při zapnutí hry se nastaví čas na 0 aby se mohl hráč připravit
-	isSoundOn = true
-	isMusicOn = true
-		
+	
+	isSoundOn = not Globals.muted_sound
+	isMusicOn = not Globals.muted_music
+	AudioServer.set_bus_mute(2, not isMusicOn)
+	AudioServer.set_bus_mute(1, not isSoundOn)
+
 	OnVictory.connect(game_ui.ToggleVictoryPanel)	
 	OnDeath.connect(game_ui.ToggleDeathPanel)	
 	
-	#
-	#BUDE SE MUSET ASI ZMĚNIT!! zapíná zvuk, aby při restartu fungovalo pause menu
-	AudioServer.set_bus_mute(2, not isMusicOn)
-	AudioServer.set_bus_mute(1, not isMusicOn)
 	
 
 
@@ -54,11 +58,13 @@ func CheckBalls():
 
 func ToggleMusic(): 
 	isMusicOn = not isMusicOn
+	Globals.muted_music = not isMusicOn
 	AudioServer.set_bus_mute(2, not isMusicOn)
 
 
 func ToggleSound():
 	isSoundOn = not isSoundOn
+	Globals.muted_sound = not isSoundOn
 	AudioServer.set_bus_mute(1, not isSoundOn)	
 
 
